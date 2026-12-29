@@ -19,6 +19,7 @@ function showScreen(name) {
   for (const key in screens) {
     screens[key].hidden = key !== name;
   }
+  document.body.classList.toggle("is-boom", name === "boom");
   window.scrollTo(0, 0);
 }
 
@@ -52,6 +53,11 @@ function startGame() {
   showScreen("play");
 }
 
+function explode() {
+  $("bomb-number").textContent = bomb;
+  showScreen("boom");
+}
+
 function submitGuess(event) {
   event.preventDefault();
   const input = $("guess-input");
@@ -66,7 +72,7 @@ function submitGuess(event) {
   const guess = Number(text);
 
   if (guess === bomb) {
-    showScreen("boom");
+    explode();
     return;
   }
   if (guess < bomb) {
