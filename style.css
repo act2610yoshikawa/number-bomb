@@ -120,3 +120,9 @@ h1 {
 .number-input::placeholder {
   color: #767676;
 }
+
+.message {
+  min-height: 1.3em; /* 出ても下のボタンが動かないように場所を空けておく */
+  color: #ff9d8a;
+  font-size: min(6.8vw, 28px);
+}

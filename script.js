@@ -27,20 +27,43 @@ function showRange() {
   $("range-max").textContent = max;
 }
 
+// 受け付けられない入力ならメッセージを、問題なければ空文字を返す
+function checkInput(text) {
+  if (text === "") {
+    return "数字を入れてね";
+  }
+  if (!/^[0-9]+$/.test(text)) {
+    return "整数だけ入れてね";
+  }
+  const number = Number(text);
+  if (number < min || number > max) {
+    return `${min}〜${max}の数字を入れてね`;
+  }
+  return "";
+}
+
 function startGame() {
   bomb = FIRST + Math.floor(Math.random() * (LAST - FIRST + 1));
   min = FIRST;
   max = LAST;
   showRange();
   $("guess-input").value = "";
+  $("message").textContent = "";
   showScreen("play");
 }
 
 function submitGuess(event) {
   event.preventDefault();
   const input = $("guess-input");
-  const guess = Number(input.value);
+  const text = input.value.normalize("NFKC").trim(); // 全角数字は半角として扱う
+  const error = checkInput(text);
   input.value = "";
+  $("message").textContent = error;
+  if (error) {
+    return;
+  }
+
+  const guess = Number(text);
 
   if (guess === bomb) {
     showScreen("boom");
