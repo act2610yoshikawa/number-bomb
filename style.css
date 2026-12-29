@@ -71,3 +71,28 @@ h1 {
   outline: 4px solid #fff;
   outline-offset: 3px;
 }
+
+/* プレイ中：キーボードが出ても隠れないよう上に詰める */
+#screen-play {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.label {
+  font-size: 24px;
+}
+
+.range {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: min(19vw, 112px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.wave {
+  font-size: 0.55em;
+}
