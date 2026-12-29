@@ -127,6 +127,24 @@ h1 {
   font-size: min(6.8vw, 28px);
 }
 
+/* 詰み：残り1つ */
+.is-doomed {
+  background: #4d0a05;
+}
+
+.is-doomed .range {
+  font-size: min(23vw, 130px);
+  line-height: 1;
+}
+
+.is-doomed .label {
+  font-size: min(8.5vw, 36px);
+}
+
+.is-doomed .message {
+  color: #fff;
+}
+
 /* 爆発 */
 .is-boom {
   background: var(--boom);

@@ -24,9 +24,20 @@ function showScreen(name) {
   window.scrollTo(0, 0);
 }
 
+// 残り1つ＝次の人は爆弾を言うしかない状態
+function isDoomed() {
+  return min === max;
+}
+
 function showRange() {
+  const doomed = isDoomed();
   $("range-min").textContent = min;
   $("range-max").textContent = max;
+  $("range-wave").hidden = doomed;
+  $("range-max").hidden = doomed;
+  $("range-label").textContent = doomed ? "残念、詰みです" : "今の範囲";
+  $("message").textContent = doomed ? "死ぬ覚悟はありますか？" : "";
+  document.body.classList.toggle("is-doomed", doomed);
 }
 
 // 受け付けられない入力ならメッセージを、問題なければ空文字を返す
@@ -39,6 +50,9 @@ function checkInput(text) {
   }
   const number = Number(text);
   if (number < min || number > max) {
+    if (isDoomed()) {
+      return `もう${min}しかありません`;
+    }
     return `${min}〜${max}の数字を入れてね`;
   }
   return "";
@@ -50,7 +64,6 @@ function startGame() {
   max = LAST;
   showRange();
   $("guess-input").value = "";
-  $("message").textContent = "";
   showScreen("play");
 }
 
@@ -70,8 +83,8 @@ function submitGuess(event) {
   const text = input.value.normalize("NFKC").trim(); // 全角数字は半角として扱う
   const error = checkInput(text);
   input.value = "";
-  $("message").textContent = error;
   if (error) {
+    $("message").textContent = error;
     return;
   }
 
