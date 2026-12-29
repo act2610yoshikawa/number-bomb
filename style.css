@@ -96,3 +96,27 @@ h1 {
 .wave {
   font-size: 0.55em;
 }
+
+.guess-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.number-input {
+  width: 100%;
+  height: 84px;
+  border: 4px solid var(--text);
+  border-radius: 20px;
+  background: #fff;
+  color: #14110f;
+  font: inherit;
+  font-size: 48px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.number-input::placeholder {
+  color: #767676;
+}

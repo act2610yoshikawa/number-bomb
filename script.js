@@ -32,7 +32,27 @@ function startGame() {
   min = FIRST;
   max = LAST;
   showRange();
+  $("guess-input").value = "";
   showScreen("play");
 }
 
+function submitGuess(event) {
+  event.preventDefault();
+  const input = $("guess-input");
+  const guess = Number(input.value);
+  input.value = "";
+
+  if (guess === bomb) {
+    showScreen("boom");
+    return;
+  }
+  if (guess < bomb) {
+    min = guess + 1;
+  } else {
+    max = guess - 1;
+  }
+  showRange();
+}
+
 $("start-button").addEventListener("click", startGame);
+$("guess-form").addEventListener("submit", submitGuess);
