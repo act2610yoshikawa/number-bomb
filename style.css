@@ -139,7 +139,7 @@ h1 {
 }
 
 .bomb-number {
-  font-size: min(37vw, 200px);
+  font-size: min(35vw, 200px);
   font-weight: 900;
   line-height: 1;
   animation: burst 0.35s ease-out;
@@ -157,4 +157,14 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   .bomb-number { animation: none; }
+}
+
+.is-boom .button {
+  background: #fff;
+  color: #14110f;
+}
+
+.button:disabled {
+  opacity: 0.35;
+  transform: none;
 }

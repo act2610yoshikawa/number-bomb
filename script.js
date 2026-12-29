@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 
 const FIRST = 1;
 const LAST = 100;
+const RETRY_LOCK_MS = 1000; // 爆発直後の押し間違いを防ぐ時間
 
 let bomb = 0;
 let min = FIRST;
@@ -55,6 +56,11 @@ function startGame() {
 
 function explode() {
   $("bomb-number").textContent = bomb;
+  const retry = $("retry-button");
+  retry.disabled = true;
+  setTimeout(() => {
+    retry.disabled = false;
+  }, RETRY_LOCK_MS);
   showScreen("boom");
 }
 
@@ -85,3 +91,4 @@ function submitGuess(event) {
 
 $("start-button").addEventListener("click", startGame);
 $("guess-form").addEventListener("submit", submitGuess);
+$("retry-button").addEventListener("click", startGame);
